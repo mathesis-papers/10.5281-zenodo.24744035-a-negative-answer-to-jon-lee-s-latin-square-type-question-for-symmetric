@@ -1,0 +1,15 @@
+{
+  "id": "lee-2026-symmetric-rank-threshold-latin-square-type",
+  "revision": 2,
+  "problem_ids": ["lee-2026-symmetric-rank-threshold-latin-square-type"],
+  "topic": "Positive Latin-square type of symmetric rank-threshold graphs",
+  "title": "A negative answer to Jon Lee's Latin-square-type question for symmetric rank-threshold graphs",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "Jon Lee leaves open in Section 6.3 (arXiv:2611.12780v1, p. 34) whether the relation of rank at least the specified threshold is always of Latin-square type; the answer is no in both dimension classes. In dimensions seven and eight the rank-at-least-five graphs fail the positive Latin-square-type valency condition over every finite field. More generally, in dimensions 4k-1 and 4k with k even and threshold 2k+1, a common valency congruence modulo q+1 gives an obstruction for all but finitely many field sizes in each dimension.",
+  "summary": "Theorems 1 and 2 give written proofs of the all-field obstruction in dimensions seven and eight and the dimension-class congruence. LeePositiveLatinSquareType.result proves the negative answer to the universal positive-type statement via the binary dimension-seven witness.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/554e19d491d87774956c669584fdd4bc32d5b08b/D5/S3/Combinatorics/SpectralGraph/LeePositiveLatinSquareType.lean#L393"
+}

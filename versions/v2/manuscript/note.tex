@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A negative answer to Jon Lee's Latin-square-type question for symmetric rank-threshold graphs},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Symmetric rank-threshold graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A negative answer to Jon Lee's Latin-square-type question for symmetric rank-threshold graphs}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jon Lee leaves open in \S6.3 (arXiv:2611.12780v1, p.~34) whether the
+relation of rank at least the specified threshold is always of Latin-square
+type; the answer is no in both dimension classes. In dimensions seven and
+eight the rank-at-least-five graphs fail the positive Latin-square-type
+valency condition over every finite field. More generally, in dimensions
+$4k-1$ and $4k$ with $k$ even and threshold $2k+1$, a common valency
+congruence modulo $q+1$ gives an obstruction for all but finitely many field
+sizes in each dimension.
+\end{abstract}
+
+\section{The question and its first counterexamples}
+Let $q$ be a prime power and let the vertices be the symmetric $m\times m$
+matrices over $\mathbb F_q$, with distinct $A,B$ adjacent when
+$\operatorname{rank}(A-B)\ge d$. At the end of Lee's \S6.3
+\cite[p.~34]{lee}, the question is whether this relation is of Latin-square
+type whenever $m\equiv3\pmod4$ and $d=(m+3)/2$, or $m\equiv0\pmod4$ and
+$d=(m+2)/2$. Lee's Propositions~6.4 and~6.5 give the positive cases $m=3,4$;
+the question asks whether the same graph structure persists at the higher
+thresholds for which the additive clique bound is attained.
+
+In Lee's convention \cite[\S2.3]{lee}, a positive Latin-square-type graph on
+$N^2$ vertices has valency $t(N-1)$ and restricted eigenvalues $N-t$ and $-t$
+for positive integers $N,t$. We use only the necessary valency condition.
+The $m(m+1)/2$ upper-triangular entries are independent, so in either dimension
+class $N=q^{m(m+1)/4}$. Translation by a symmetric matrix preserves adjacency.
+Consequently the common valency is the number of symmetric matrices of rank
+at least $d$. Schmidt's Proposition~2.4 \cite{schmidt} gives the individual
+rank/type counts. A direct rank recurrence suffices for the next dimension
+of each class; Schmidt's formulas then give a congruence in higher dimensions.
+
+\begin{theorem}\label{thm:main}
+For every prime power $q$, the rank-at-least-five graph on symmetric
+$m\times m$ matrices over $\mathbb F_q$ is not of positive Latin-square type
+for $m=7$ or $m=8$. In each case its valency is not divisible by
+$q^{m(m+1)/4}-1$.
+\end{theorem}
+
+\begin{proof}
+Let $C_{j,r}(q)$ count symmetric $j\times j$ matrices of rank $r$. For a
+given such matrix $A$, write a symmetric extension as
+$\left(\begin{smallmatrix}A&v\\v^T&a\end{smallmatrix}\right)$ with
+$v\in\mathbb F_q^j$ and $a\in\mathbb F_q$. The image of $A$ is the
+annihilator of its radical under the coordinate pairing: containment
+follows by symmetry, and both spaces have dimension $r$. If $v=Aw$,
+replace the new basis vector by itself minus $w$ to reduce the extension
+by congruence to $A\oplus[a-w^TAw]$. Exactly one choice of $a$ preserves
+rank, and the other $q-1$ choices increase it by one.
+If $v\notin\operatorname{im} A$, its pairing with the radical is nonzero.
+Split off a complement of the radical, on which the form is nondegenerate,
+and subtract a vector in that complement from the new basis vector to
+make it orthogonal to the complement. On the radical and new coordinate
+the resulting form has matrix
+$\left(\begin{smallmatrix}0&u\\u^T&b\end{smallmatrix}\right)$ with $u\ne0$.
+It has rank two for every $b$: a radical vector pairing nontrivially with
+the new coordinate gives an invertible $2\times2$ block, and all other
+radical directions can be taken in the kernel of the pairing. These
+arguments also hold in characteristic two.
+
+Thus, starting with $C_{0,0}=1$, each $C_{j,r}$ contributes to the three
+entries of row $j+1$ at ranks $r,r+1,r+2$ respectively with multipliers
+\begin{equation}\label{eq:step}
+ q^r,\qquad (q-1)q^r,\qquad q(q^j-q^r).
+\end{equation}
+The last contribution is zero when $r=j$. Put $h=7$ for $m=7$ and $h=9$
+for $m=8$, so $N=q^{2h}$ and $q^h+1$ divides $N-1$. Let $K_m(q)$ denote the
+valency for $d=5$. As the total number of matrices is $q^{4h}$, in the
+polynomial ring modulo $q^h+1$ we have
+\[
+ K_m(q)=q^{4h}-\sum_{r=0}^4 C_{m,r}(q)
+ \equiv 1-\sum_{r=0}^4 C_{m,r}(q).
+\]
+For the polynomial calculation, initialize the five coefficients by rank
+as $(1,0,0,0,0)$. At each step apply \eqref{eq:step} only to ranks
+$0\le r\le\min(j,4)$, discard contributions above rank four and reduce
+monomials using $q^h=-1$. Subtract the sum of the final five entries from
+$1$ to obtain the representatives
+\begin{align*}
+ R_7(q)&=-4q^6-4q^4+2q^3-2q^2+4q,\\
+ R_8(q)&=-4q^8-4q^6-4q^4-2q^2+2q.
+\end{align*}
+For $q\ge5$, both $-R_7(q)$ and $-R_8(q)$ are positive. For the former,
+$4q^6>2q^3+4q$; for the latter, $4q^8>2q$. For either $m$, dividing the
+positive terms of $-R_m(q)$ by $q^{h-1}$ bounds the ratio
+$-R_m(q)/q^{h-1}$ above by $4+4/q^2+4/q^4+2/q^6$, which is less than $5$.
+Hence $0<-R_m(q)<q^h+1$. For the remaining field sizes the nonnegative
+residues are:
+\begin{center}
+\begin{tabular}{r rr}
+\toprule
+$q$ & $K_7(q)\bmod(q^7+1)$ & $K_8(q)\bmod(q^9+1)$\\
+\midrule
+2 & 83 & 191\\
+3 & 1184 & 9872\\
+4 & 15474 & 244714\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $q^h+1$ does not divide $K_m(q)$, and neither does $N-1$.
+\end{proof}
+
+\section{A congruence in both dimension classes}
+Write $K_{m,d}(q)$ for the valency at threshold $d$. For a positive integer
+$k$, put
+\[
+ B_k=\sum_{s=1}^{k} \binom{2k}{s}(-2)^s .
+\]
+
+\begin{theorem}\label{thm:general}
+For every prime power $q$ and every $k\ge1$, the two valencies
+$K_{4k-1,2k+1}(q)$ and $K_{4k,2k+1}(q)$ are both congruent to $-B_k$
+modulo $q+1$. The integer $B_k$ is nonzero. If $k$ is even and $q+1$
+does not divide $B_k$, neither graph is of positive Latin-square type.
+\end{theorem}
+
+\begin{proof}
+Let $n=\lfloor m/2\rfloor$. Summing the two even-rank valencies in
+Schmidt's Proposition~2.4 \cite{schmidt}, and cancelling the even powers
+in the numerator and denominator, gives
+\[
+ C_{m,2s}(q)=q^{s(s+1)}{n\brack s}_{q^2}
+   \prod_{i=0}^{s-1}\bigl(q^{2\lceil m/2\rceil-1-2i}-1\bigr),
+\]
+where ${n\brack s}_{x}$ is the Gaussian binomial polynomial (at $x=1$ it
+equals $\binom ns$ by the Gaussian Pascal recurrence). The empty product
+covers $s=0$. The odd-rank formula in the same proposition gives
+$C_{m,2s+1}(q)=(q^{m-2s}-1)C_{m,2s}(q)$ for $2s+1\le m$. These formulas
+hold for both parities of the characteristic.
+
+Modulo $q+1$, the even-rank formula becomes $\binom ns(-2)^s$: the
+power $s(s+1)$ is even, and all exponents in the product are odd.
+The pair of ranks $2s,2s+1$ therefore contributes
+$(-1)^m\binom ns(-2)^s$ modulo $q+1$. In the sum of ranks at most $2k$,
+there are $k$ such pairs followed by rank $2k$. For $m=4k$ the sum is
+$1+B_k$ modulo $q+1$. For $m=4k-1$ it is congruent to
+\[
+ -\sum_{s=0}^{k-1}\binom{2k-1}{s}(-2)^s
+   +\binom{2k-1}{k}(-2)^k=1+B_k,
+\]
+where the equality is Pascal's identity. The total number of matrices is
+$q^{2k(4k-1)}$ or $q^{2k(4k+1)}$, hence is $1$ modulo $q+1$ in either case.
+Subtracting the rank sum proves the two congruences.
+
+For $1\le s\le k$ the magnitudes $a_s=2^s\binom{2k}{s}$ strictly
+increase, since $a_s/a_{s-1}=2(2k-s+1)/s>2$, with $a_0=1$.
+Pairing terms starting with the last term of $B_k$ shows that its sign
+is $(-1)^k$. Finally $N=q^{k(4k-1)}$ or $q^{k(4k+1)}$; when $k$ is even,
+$q+1$ divides $N-1$, proving the obstruction.
+\end{proof}
+
+\begin{corollary}\label{cor:large}
+For every even $k\ge2$, the graphs at Lee's thresholds in dimensions
+$4k-1$ and $4k$ fail the positive Latin-square-type valency condition for
+all but finitely many prime powers $q$.
+\end{corollary}
+\begin{proof}
+Since $B_k\ne0$, only finitely many integers $q+1$ divide it. For example,
+$B_2=16$, so the congruence alone leaves only $q=3,7$ in dimensions seven
+and eight. Theorem~\ref{thm:main} excludes both as well.
+\end{proof}
+
+In each valency obstruction above the complement also fails the positive
+Latin-square-type valency condition, since its valency is $N^2-1-K_{m,d}(q)$.
+The sharp clique sizes follow separately from Schmidt's Theorems~4.3 and~5.3
+and the puncturing construction following the latter \cite{schmidt}. The
+valency obstructions do not classify strong regularity without a type
+assumption.
+
+\section{The binary witness and formal scope}
+At $(q,m,d)=(2,7,5)$ the recurrence gives $K_7(2)=262{,}802{,}624$.
+This is $2$ modulo $3$, whereas $N-1=16{,}383$ is divisible by $3$.
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/554e19d491d87774956c669584fdd4bc32d5b08b/D5/S3/Combinatorics/SpectralGraph/LeePositiveLatinSquareType.lean\#L393}{\texttt{LeePositiveLatinSquareType.result}}
+proves that the universal positive Latin-square-type statement fails by this binary
+witness. It obtains the residue by the order-three simultaneous permutation
+$(0\,1\,2)(3\,4\,5)$ of rows and columns: $770$ of the $2^{10}$ fixed
+symmetric matrices have rank at least five, and the remaining neighbors
+occur in orbits of size three. The two theorems and the corollary above have
+written proofs. The accompanying finite computations check the rank counts,
+residues and orbit count on the stated inputs.
+
+\begin{thebibliography}{9}
+\bibitem{lee} J. Lee, \emph{The dimension of multi-index assignment polytopes
+and Latin-square transversal polytopes, via association schemes},
+\href{https://arxiv.org/abs/2611.12780v1}{arXiv:2611.12780v1} (2026).
+\bibitem{schmidt} K.-U. Schmidt, \emph{Quadratic and symmetric bilinear forms
+over finite fields and their association schemes}, Algebraic Combinatorics
+\textbf{3} (2020), no.~1, 161--189.
+\href{https://doi.org/10.5802/alco.88}{doi:10.5802/alco.88}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}
+{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

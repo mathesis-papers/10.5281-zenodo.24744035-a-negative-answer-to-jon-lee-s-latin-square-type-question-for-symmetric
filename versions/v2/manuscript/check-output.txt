@@ -1,0 +1,12 @@
+m=7: remainder coefficients in ascending degree = (0, 4, -2, 2, -4, 0, -4)
+  q=2: valency=262802624, modulus=129, residue=83
+  q=3: valency=22841263274544, modulus=2188, residue=1184
+  q=4: valency=72038779807002624, modulus=16385, residue=15474
+m=8: remainder coefficients in ascending degree = (0, 2, -2, 0, -4, 0, -4, 0, -4)
+  q=2: valency=68626760384, modulus=513, residue=191
+  q=3: valency=150091745817849264, modulus=19684, residue=9872
+  q=4: valency=4722361661753960361984, modulus=262145, residue=244714
+Fixed binary 7-by-7 matrices by rank 0 to 7: [1, 7, 33, 63, 150, 210, 280, 280]
+Fixed binary neighbors: 770; degree modulo 3: 2
+For each dimension, the full rank counts agree with Schmidt's valencies at q=2,3,4,5,7,8,9,11,13,16,25,27,32.
+The dimension-class congruence agrees with bordering counts for k=1 through 8 in both dimensions at all 13 listed field sizes.
